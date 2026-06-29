@@ -1,0 +1,50 @@
+{
+  "status": "success",
+  "registry": {
+    "action": "read",
+    "source": "remote",
+    "ref": "ryde-play/escalation-judge@0.1.0",
+    "skill": {
+      "skill_id": "ryde-play/escalation-judge",
+      "owner": "ryde-play",
+      "name": "escalation-judge",
+      "description": "Decide whether a triaged thread crosses declared escalation policy, append one case event through data-store, and emit a typed downstream packet without posting or sending.",
+      "category": "ops",
+      "version": "0.1.0",
+      "digest": "7d963234aa2b08990a63459a02874e628349ff1d3111979e92c73048a260eedb",
+      "markdown": "---\nname: escalation-judge\ndescription: Decide whether a triaged thread crosses declared escalation policy, append one case event through data-store, and emit a typed downstream packet without posting or sending.\nrunx:\n  category: ops\n---\n\n# Escalation Judge\n\nEscalation Judge turns an issue, support, or incident thread into one bounded\ndecision: escalate, stop, or ask for human input. It is a judge and case opener,\nnot a notifier. It reads the existing case projection, compares a triage packet\nand thread body against declared policy rules, appends exactly one case event\nthrough `registry:runx/data-store@0.1.2` when escalation is warranted, and emits\na typed packet naming the downstream rail. The downstream operator or driver\nmust issue a separate governed `slack-notify` run for an internal lane or\n`send-as` run for a cross-provider lane.\n\n## What This Skill Does\n\n1. **Validate policy first.** Refuse when `policy_rules` are missing, when\n   `escalation_lanes` are empty, or when the selected lane is not declared.\n2. **Read prior case state.** Use the thread id as `aggregate_id` and read the\n   projection before deciding. Existing open cases are treated as state, not\n   ignored duplicate work.\n3. **Match named thresholds.** Escalate only when the triage severity or\n   grounded churn-risk signal crosses a named policy threshold. Do not invent\n   severity or signals outside `triage_packet` and `thread_body`.\n4. **Append one case event.** For an escalation, append an ungated CAS event via\n   `append_event(idempotency_key, expected_version)` on\n   `registry:runx/data-store@0.1.2`. The output includes the appended\n   `case_id`, store id, aggregate id, expected version, and event type.\n5. **Name the target rail.** Emit an escalation packet that names only the\n   target rail and lane. It never posts to Slack, sends email, opens GitHub\n   comments, or calls a provider itself.\n6. **Stop cleanly.** For no threshold match, return `decision.escalate: false`\n   with reason `no_change`, no case event, and no escalation packet. For\n   ambiguous severity or missing policy detail, return `needs_human`.\n\n## Contract Boundaries\n\n- **Inputs are typed.**\n  - `triage_packet`: `classification`, `severity`, `confidence`, and optional\n    `signals`.\n  - `thread_body`: source text used only for grounded signal confirmation.\n  - `policy_rules`: `severity_thresholds`, `churn_risk_signals`, and\n    `escalation_lanes`.\n  - `aggregate_id`: the stable thread id and data-store aggregate id.\n  - `expected_version`: the projection version read before append.\n  - `idempotency_key`: stable key for the append.\n- **State is explicit.** The data-store shape is\n  `read_projection -> decide -> append_event(idempotency_key, expected_version)`.\n  A caller must pin a `store_id`; the default harness store is\n  `runx-escalation-cases`.\n- **Output is typed.** The primary artifact is `escalation_judgment`, containing\n  `decision`, `data_store`, optional `case_event`, optional\n  `escalation_packet`, `needs_input`, and `needs_human`.\n- **No provider send.** The escalation packet names `slack-notify` or `send-as`\n  as the target rail. Execution of that rail is a separate governed run.\n\n## Refusals And Stops\n\n- Refuse if `policy_rules` are absent.\n- Refuse if the chosen lane is not in `policy_rules.escalation_lanes`.\n- Refuse if the task asks this skill to post, send, page, or notify directly.\n- Return `needs_human` when severity is ambiguous, policy thresholds conflict,\n  or thread evidence cannot ground a churn signal.\n- Return a sealed stop with `reason: no_change` when policy exists but no\n  threshold is crossed.\n\n## Decision Rules\n\nSeverity thresholds are named rules, for example:\n\n```yaml\nseverity_thresholds:\n  sev2_customer_impact:\n    min_severity: high\n    lane: customer-risk-internal\n    target_rail: slack-notify\n```\n\nChurn-risk signals are also named rules:\n\n```yaml\nchurn_risk_signals:\n  renewal_blocked:\n    keywords: [\"renewal blocked\", \"contract at risk\"]\n    lane: customer-risk-external\n    target_rail: send-as\n```\n\nThe output must cite the exact rule name matched, the evidence source, and the\nlane. If several rules match, choose the most severe declared threshold, then\nprefer the policy order. If none match, stop with `no_change`.\n\n## Quality Profile\n\n- Purpose: make one auditable escalation decision for a triaged thread.\n- Audience: operators, reviewers, and downstream governed notification lanes.\n- Artifact contract: read projection, named policy match, case append result,\n  target rail packet, and refusal/stop reason.\n- Evidence bar: every escalation cites the severity or churn signal and the\n  named threshold; every append cites `store_id`, `aggregate_id`,\n  `expected_version`, `idempotency_key`, and `case_id`.\n- Safety bar: policy is caller-owned, lanes are allowlisted, and sends are\n  always deferred to a separate governed skill.\n- Stop conditions: missing policy, undeclared lane, ambiguous severity, or no\n  threshold match.\n\n## Output Schema\n\n```yaml\nescalation_judgment:\n  decision:\n    escalate: boolean\n    lane: string | null\n    reason: policy_threshold_matched | no_change | needs_human | refused\n    matched_policy: string | null\n    matched_threshold: string | null\n  evidence:\n    severity: string\n    confidence: number\n    grounded_signals:\n      - name: string\n        source: triage_packet | thread_body\n        excerpt_or_ref: string\n  data_store:\n    store_id: string\n    aggregate_id: string\n    read_projection:\n      version: number\n      open_case_ids: [string]\n      prior_escalation_count: number\n    append_event:\n      attempted: boolean\n      idempotency_key: string\n      expected_version: number\n      event_type: escalation.case_opened | null\n      case_id: string | null\n  case_event:\n    case_id: string\n    event_type: escalation.case_opened\n    aggregate_id: string\n    payload:\n      classification: string\n      severity: string\n      lane: string\n      matched_policy: string\n  escalation_packet:\n    packet_type: runx.escalation.packet.v1\n    case_id: string\n    target_rail: slack-notify | send-as\n    lane: string\n    thread_ref: string\n    summary: string\n  needs_input: [string]\n  needs_human: [string]\n```\n\n## Inputs\n\n- `triage_packet` (required): classification, severity, confidence, and\n  optional signals from an upstream triage skill.\n- `thread_body` (required): sanitized thread body or digest-bearing excerpt.\n- `policy_rules` (required): severity thresholds, churn-risk signals, and\n  declared escalation lanes.\n- `aggregate_id` (required): stable thread id and data-store aggregate id.\n- `expected_version` (required): projection version expected by the append.\n- `idempotency_key` (required): stable idempotency key for the case append.\n- `store_id` (optional): pinned data-store id; defaults to\n  `runx-escalation-cases`.",
+      "profile_digest": "8db6bdf19cff5e83bca0e0d81496302852aa5b7c38b751acc85ce0f3f02878c6",
+      "runner_names": [
+        "judge"
+      ],
+      "source_type": "agent",
+      "trust_tier": "community",
+      "required_scopes": [],
+      "tags": [],
+      "publisher": {
+        "kind": "user",
+        "id": "user_0e65bd23969ab1dea100a77c",
+        "handle": "ryde-play",
+        "display_name": "RYDE"
+      },
+      "attestations": [
+        {
+          "kind": "publisher",
+          "id": "publisher:user_0e65bd23969ab1dea100a77c",
+          "status": "declared",
+          "summary": "RYDE",
+          "issued_at": "2026-06-29T04:13:01.256Z",
+          "metadata": {
+            "publisher_display_name": "RYDE",
+            "publisher_handle": "ryde-play",
+            "publisher_id": "user_0e65bd23969ab1dea100a77c",
+            "publisher_kind": "user",
+            "trust_tier": "community"
+          }
+        }
+      ],
+      "install_command": "runx add ryde-play/escalation-judge@0.1.0 --registry https://api.runx.ai",
+      "run_command": "runx skill ryde-play/escalation-judge@0.1.0 --registry https://api.runx.ai"
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "status": "success",
+  "registry": {
+    "action": "install",
+    "source": "remote",
+    "ref": "ryde-play/escalation-judge@0.1.0",
+    "install": {
+      "status": "installed",
+      "destination": "/Volumes/SN770/娱乐/Grinder/runx-fork/skills/ryde-play/escalation-judge/0.1.0/SKILL.md",
+      "skill_name": "escalation-judge",
+      "source": "runx-registry",
+      "source_label": "runx registry",
+      "skill_id": "ryde-play/escalation-judge",
+      "version": "0.1.0",
+      "digest": "sha256:7d963234aa2b08990a63459a02874e628349ff1d3111979e92c73048a260eedb",
+      "profile_digest": "sha256:8db6bdf19cff5e83bca0e0d81496302852aa5b7c38b751acc85ce0f3f02878c6",
+      "profile_state_path": "/Volumes/SN770/娱乐/Grinder/runx-fork/skills/ryde-play/escalation-judge/0.1.0/.runx/profile.json",
+      "runner_names": [
+        "judge"
+      ],
+      "trust_tier": "community"
+    },
+    "receipt_metadata": {
+      "destination": "/Volumes/SN770/娱乐/Grinder/runx-fork/skills/ryde-play/escalation-judge/0.1.0/SKILL.md",
+      "digest": "sha256:7d963234aa2b08990a63459a02874e628349ff1d3111979e92c73048a260eedb",
+      "install_count": 2,
+      "package_digest": "a05974dcf685c187594b69f8395e67227c2ad981aca8beec72d6a697e83f8f59",
+      "profile_digest": "sha256:8db6bdf19cff5e83bca0e0d81496302852aa5b7c38b751acc85ce0f3f02878c6",
+      "publisher": {
+        "display_name": "RYDE",
+        "handle": "ryde-play",
+        "id": "user_0e65bd23969ab1dea100a77c",
+        "kind": "user"
+      },
+      "ref": "ryde-play/escalation-judge@0.1.0",
+      "skill_id": "ryde-play/escalation-judge",
+      "source_label": "runx registry",
+      "status": "installed",
+      "trust_tier": "community",
+      "version": "0.1.0"
+    }
+  }
+}

@@ -1,0 +1,365 @@
+{
+  "closure": {
+    "closed_at": "2026-06-29T04:13:48.109Z",
+    "disposition": "closed",
+    "reason_code": "process_closed",
+    "summary": "cli-tool judge completed"
+  },
+  "execution": {
+    "exit_code": 0,
+    "skill_claim": {
+      "data": {
+        "escalation_judgment": {
+          "case_event": {
+            "aggregate_id": "thread-gh-4821",
+            "case_id": "case_thread-gh-4821_0008",
+            "event_type": "escalation.case_opened",
+            "payload": {
+              "classification": "production_incident",
+              "lane": "customer-risk-internal",
+              "matched_policy": "sev2_customer_impact",
+              "severity": "high"
+            }
+          },
+          "data_store": {
+            "aggregate_id": "thread-gh-4821",
+            "append_event": {
+              "attempted": true,
+              "case_id": "case_thread-gh-4821_0008",
+              "event_type": "escalation.case_opened",
+              "expected_version": 7,
+              "idempotency_key": "escalation:thread-gh-4821:sev2:2026-06-29"
+            },
+            "read_projection": {
+              "open_case_ids": [],
+              "prior_escalation_count": 0,
+              "version": 7
+            },
+            "store_id": "runx-escalation-cases"
+          },
+          "decision": {
+            "escalate": true,
+            "lane": "customer-risk-internal",
+            "matched_policy": "sev2_customer_impact",
+            "matched_threshold": "high",
+            "reason": "policy_threshold_matched"
+          },
+          "escalation_packet": {
+            "case_id": "case_thread-gh-4821_0008",
+            "lane": "customer-risk-internal",
+            "packet_type": "runx.escalation.packet.v1",
+            "summary": "high production_incident crossed sev2_customer_impact; downstream driver should run governed slack-notify for customer-risk-internal.",
+            "target_rail": "slack-notify",
+            "thread_ref": "thread-gh-4821"
+          },
+          "evidence": {
+            "confidence": 0.93,
+            "grounded_signals": [
+              {
+                "excerpt_or_ref": "triage_packet.signals[0]",
+                "name": "customer_impact_confirmed",
+                "source": "triage_packet"
+              },
+              {
+                "excerpt_or_ref": "triage_packet.severity",
+                "name": "severity_high",
+                "source": "triage_packet"
+              }
+            ],
+            "severity": "high"
+          },
+          "needs_human": [],
+          "needs_input": []
+        }
+      },
+      "schema": "runx.escalation.judgment.v1"
+    },
+    "stderr": "",
+    "stdout": "{\n  \"schema\": \"runx.escalation.judgment.v1\",\n  \"data\": {\n    \"escalation_judgment\": {\n      \"decision\": {\n        \"escalate\": true,\n        \"lane\": \"customer-risk-internal\",\n        \"reason\": \"policy_threshold_matched\",\n        \"matched_policy\": \"sev2_customer_impact\",\n        \"matched_threshold\": \"high\"\n      },\n      \"evidence\": {\n        \"severity\": \"high\",\n        \"confidence\": 0.93,\n        \"grounded_signals\": [\n          {\n            \"name\": \"customer_impact_confirmed\",\n            \"source\": \"triage_packet\",\n            \"excerpt_or_ref\": \"triage_packet.signals[0]\"\n          },\n          {\n            \"name\": \"severity_high\",\n            \"source\": \"triage_packet\",\n            \"excerpt_or_ref\": \"triage_packet.severity\"\n          }\n        ]\n      },\n      \"data_store\": {\n        \"store_id\": \"runx-escalation-cases\",\n        \"aggregate_id\": \"thread-gh-4821\",\n        \"read_projection\": {\n          \"version\": 7,\n          \"open_case_ids\": [],\n          \"prior_escalation_count\": 0\n        },\n        \"append_event\": {\n          \"attempted\": true,\n          \"idempotency_key\": \"escalation:thread-gh-4821:sev2:2026-06-29\",\n          \"expected_version\": 7,\n          \"event_type\": \"escalation.case_opened\",\n          \"case_id\": \"case_thread-gh-4821_0008\"\n        }\n      },\n      \"case_event\": {\n        \"case_id\": \"case_thread-gh-4821_0008\",\n        \"event_type\": \"escalation.case_opened\",\n        \"aggregate_id\": \"thread-gh-4821\",\n        \"payload\": {\n          \"classification\": \"production_incident\",\n          \"severity\": \"high\",\n          \"lane\": \"customer-risk-internal\",\n          \"matched_policy\": \"sev2_customer_impact\"\n        }\n      },\n      \"escalation_packet\": {\n        \"packet_type\": \"runx.escalation.packet.v1\",\n        \"case_id\": \"case_thread-gh-4821_0008\",\n        \"target_rail\": \"slack-notify\",\n        \"lane\": \"customer-risk-internal\",\n        \"thread_ref\": \"thread-gh-4821\",\n        \"summary\": \"high production_incident crossed sev2_customer_impact; downstream driver should run governed slack-notify for customer-risk-internal.\"\n      },\n      \"needs_input\": [],\n      \"needs_human\": []\n    }\n  }\n}\n",
+    "structured_output": {
+      "data": {
+        "escalation_judgment": {
+          "case_event": {
+            "aggregate_id": "thread-gh-4821",
+            "case_id": "case_thread-gh-4821_0008",
+            "event_type": "escalation.case_opened",
+            "payload": {
+              "classification": "production_incident",
+              "lane": "customer-risk-internal",
+              "matched_policy": "sev2_customer_impact",
+              "severity": "high"
+            }
+          },
+          "data_store": {
+            "aggregate_id": "thread-gh-4821",
+            "append_event": {
+              "attempted": true,
+              "case_id": "case_thread-gh-4821_0008",
+              "event_type": "escalation.case_opened",
+              "expected_version": 7,
+              "idempotency_key": "escalation:thread-gh-4821:sev2:2026-06-29"
+            },
+            "read_projection": {
+              "open_case_ids": [],
+              "prior_escalation_count": 0,
+              "version": 7
+            },
+            "store_id": "runx-escalation-cases"
+          },
+          "decision": {
+            "escalate": true,
+            "lane": "customer-risk-internal",
+            "matched_policy": "sev2_customer_impact",
+            "matched_threshold": "high",
+            "reason": "policy_threshold_matched"
+          },
+          "escalation_packet": {
+            "case_id": "case_thread-gh-4821_0008",
+            "lane": "customer-risk-internal",
+            "packet_type": "runx.escalation.packet.v1",
+            "summary": "high production_incident crossed sev2_customer_impact; downstream driver should run governed slack-notify for customer-risk-internal.",
+            "target_rail": "slack-notify",
+            "thread_ref": "thread-gh-4821"
+          },
+          "evidence": {
+            "confidence": 0.93,
+            "grounded_signals": [
+              {
+                "excerpt_or_ref": "triage_packet.signals[0]",
+                "name": "customer_impact_confirmed",
+                "source": "triage_packet"
+              },
+              {
+                "excerpt_or_ref": "triage_packet.severity",
+                "name": "severity_high",
+                "source": "triage_packet"
+              }
+            ],
+            "severity": "high"
+          },
+          "needs_human": [],
+          "needs_input": []
+        }
+      },
+      "schema": "runx.escalation.judgment.v1"
+    }
+  },
+  "payload": {
+    "data": {
+      "escalation_judgment": {
+        "case_event": {
+          "aggregate_id": "thread-gh-4821",
+          "case_id": "case_thread-gh-4821_0008",
+          "event_type": "escalation.case_opened",
+          "payload": {
+            "classification": "production_incident",
+            "lane": "customer-risk-internal",
+            "matched_policy": "sev2_customer_impact",
+            "severity": "high"
+          }
+        },
+        "data_store": {
+          "aggregate_id": "thread-gh-4821",
+          "append_event": {
+            "attempted": true,
+            "case_id": "case_thread-gh-4821_0008",
+            "event_type": "escalation.case_opened",
+            "expected_version": 7,
+            "idempotency_key": "escalation:thread-gh-4821:sev2:2026-06-29"
+          },
+          "read_projection": {
+            "open_case_ids": [],
+            "prior_escalation_count": 0,
+            "version": 7
+          },
+          "store_id": "runx-escalation-cases"
+        },
+        "decision": {
+          "escalate": true,
+          "lane": "customer-risk-internal",
+          "matched_policy": "sev2_customer_impact",
+          "matched_threshold": "high",
+          "reason": "policy_threshold_matched"
+        },
+        "escalation_packet": {
+          "case_id": "case_thread-gh-4821_0008",
+          "lane": "customer-risk-internal",
+          "packet_type": "runx.escalation.packet.v1",
+          "summary": "high production_incident crossed sev2_customer_impact; downstream driver should run governed slack-notify for customer-risk-internal.",
+          "target_rail": "slack-notify",
+          "thread_ref": "thread-gh-4821"
+        },
+        "evidence": {
+          "confidence": 0.93,
+          "grounded_signals": [
+            {
+              "excerpt_or_ref": "triage_packet.signals[0]",
+              "name": "customer_impact_confirmed",
+              "source": "triage_packet"
+            },
+            {
+              "excerpt_or_ref": "triage_packet.severity",
+              "name": "severity_high",
+              "source": "triage_packet"
+            }
+          ],
+          "severity": "high"
+        },
+        "needs_human": [],
+        "needs_input": []
+      }
+    },
+    "schema": "runx.escalation.judgment.v1"
+  },
+  "receipt": {
+    "acts": [
+      {
+        "artifact_refs": [],
+        "closure": {
+          "closed_at": "2026-06-29T04:13:48.109Z",
+          "disposition": "closed",
+          "reason_code": "process_exit",
+          "summary": "cli-tool exited successfully"
+        },
+        "criterion_bindings": [
+          {
+            "criterion_id": "process_exit",
+            "evidence_refs": [],
+            "status": "verified",
+            "summary": "cli-tool exited successfully",
+            "verification_refs": []
+          }
+        ],
+        "form": "observation",
+        "id": "act_judge",
+        "intent": {
+          "constraints": [],
+          "derived_from": [],
+          "legitimacy": "Runtime graph execution was admitted by the local harness",
+          "purpose": "Run graph step judge",
+          "success_criteria": [
+            {
+              "criterion_id": "process_exit",
+              "required": true,
+              "statement": "cli-tool exits successfully"
+            }
+          ]
+        },
+        "source_refs": [],
+        "summary": "Executed graph step judge",
+        "target_refs": []
+      }
+    ],
+    "authority": {
+      "actor_ref": {
+        "type": "principal",
+        "uri": "runx:principal:local_runtime"
+      },
+      "attenuation": {
+        "parent_authority_ref": null,
+        "subset_proof": null
+      },
+      "authority_proof_refs": [],
+      "enforcement": {
+        "profile_hash": "sha256:635fdb0a7eef93911e3c6bd0b25b5e635edba32e0259133042b3a5f1fb19394e",
+        "redaction_refs": [],
+        "setup_refs": [],
+        "teardown_refs": []
+      },
+      "grant_refs": [],
+      "scope_refs": [],
+      "terms": []
+    },
+    "canonicalization": "runx.receipt.c14n.v1",
+    "created_at": "2026-06-29T04:13:48.109Z",
+    "decisions": [
+      {
+        "artifact_refs": [],
+        "choice": "open",
+        "closure": null,
+        "decision_id": "dec_judge",
+        "inputs": {
+          "opportunity_refs": [],
+          "selection_ref": null,
+          "signal_refs": [],
+          "target_ref": null
+        },
+        "justification": {
+          "evidence_refs": [],
+          "summary": "runtime graph planner selected this node"
+        },
+        "proposed_intent": {
+          "constraints": [],
+          "derived_from": [],
+          "legitimacy": "Local graph execution requested this node",
+          "purpose": "Open runtime node judge",
+          "success_criteria": []
+        },
+        "selected_act_id": "act_judge",
+        "selected_harness_ref": null
+      }
+    ],
+    "digest": "sha256:549d0ad8b9ca2cc31451242b09701093fae2c3beb9c6ff925a5fd5cd2961adb4",
+    "id": "sha256:5df1294ecad945c165efc2c80f0ec8d25e637cfb12d307b719732086165e7b1d",
+    "idempotency": {
+      "content_hash": "sha256:run_judge_30a2e1635241-judge-content",
+      "intent_key": "sha256:run_judge_30a2e1635241-judge-intent",
+      "trigger_fingerprint": "sha256:run_judge_30a2e1635241-judge-trigger"
+    },
+    "issuer": {
+      "kid": "runx-demo-key",
+      "public_key_sha256": "sha256:3097e2dee2cb4a34b53840cdb705aed71067c36f68db0e0f559c3f3fa043315f",
+      "type": "hosted"
+    },
+    "lineage": {
+      "children": [],
+      "sync": []
+    },
+    "schema": "runx.receipt.v1",
+    "seal": {
+      "closed_at": "2026-06-29T04:13:48.109Z",
+      "criteria": [
+        {
+          "criterion_id": "process_exit",
+          "evidence_refs": [],
+          "status": "verified",
+          "summary": "cli-tool exited successfully",
+          "verification_refs": []
+        }
+      ],
+      "disposition": "closed",
+      "last_observed_at": "2026-06-29T04:13:48.109Z",
+      "reason_code": "process_closed",
+      "summary": "cli-tool judge completed"
+    },
+    "signals": [],
+    "signature": {
+      "alg": "Ed25519",
+      "value": "base64:9Zm65Baddjs3swzLKf4BhTnIyJLaN2siucxMFhlzkL5lUfTSU2NRezTKCodZioptXEKEO1ZWQLJbxD-kyl0OBQ"
+    },
+    "subject": {
+      "commitments": [],
+      "kind": "skill",
+      "ref": {
+        "type": "harness",
+        "uri": "hrn_run_judge_30a2e1635241_judge"
+      }
+    }
+  },
+  "receipt_id": "sha256:5df1294ecad945c165efc2c80f0ec8d25e637cfb12d307b719732086165e7b1d",
+  "registry_provenance": {
+    "digest": "sha256:7d963234aa2b08990a63459a02874e628349ff1d3111979e92c73048a260eedb",
+    "profile_digest": "sha256:8db6bdf19cff5e83bca0e0d81496302852aa5b7c38b751acc85ce0f3f02878c6",
+    "registry_key_id": "runx-registry-ed25519-v1",
+    "registry_source": "remote https://api.runx.ai",
+    "registry_source_fingerprint": "ba1ac16b631195fd",
+    "skill_id": "ryde-play/escalation-judge",
+    "trust_state": "trusted",
+    "trust_tier": "community",
+    "version": "0.1.0"
+  },
+  "run_id": "run_judge_30a2e1635241",
+  "schema": "runx.skill_run.v1",
+  "skill_name": "escalation-judge",
+  "status": "sealed"
+}

@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "case_count": 3,
+  "assertion_error_count": 0,
+  "assertion_errors": [],
+  "case_names": [
+    "sealed-escalates-high-severity-and-appends-case",
+    "sealed-stops-no-threshold-no-change",
+    "refuses-missing-policy-rules"
+  ],
+  "receipt_ids": [
+    "sha256:1aaccba38f14ef448896c7ca0bf42994773a19bdb5de2b17821801ca2f7ada86",
+    "sha256:ad0634853a34b5b19081e5981a200ac4cb30ab6f7e5fee2f3704fc40f165277d",
+    "sha256:ed4bf81bc858a74d824ade64a1a446ed4ff30aefce41a2c6056541b338034dde"
+  ],
+  "graph_case_count": 0
+}

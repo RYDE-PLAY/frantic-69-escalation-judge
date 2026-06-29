@@ -104,5 +104,6 @@
     "case_id appended in output data_store.append_event",
     "target rail is named as slack-notify; the skill performs no send/post",
     "runx verify reports valid digest and content address but invalid demo-signer signature with signature_malformed"
-  ]
+  ],
+  "summary": "Escalation Judge is published as ryde-play/escalation-judge@0.1.0 with deterministic policy matching, data-store append evidence, hosted registry install, harness, dogfood, and verification artifacts."
 }
